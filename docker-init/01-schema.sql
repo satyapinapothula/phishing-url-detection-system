@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS prediction_history (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    at_symbol_present BIT NOT NULL,
+    confidence DOUBLE NOT NULL,
+    digit_count INT NOT NULL,
+    domain_length INT NOT NULL,
+    dot_count INT NOT NULL,
+    https_present BIT NOT NULL,
+    hyphen_count INT NOT NULL,
+    ip_address_used BIT NOT NULL,
+    path_length INT NOT NULL,
+    prediction ENUM('PHISHING','SAFE') NOT NULL,
+    query_param_count INT NOT NULL,
+    scanned_at DATETIME(6) NOT NULL,
+    special_char_count INT NOT NULL,
+    subdomain_count INT NOT NULL,
+    suspicious_domain_pattern BIT NOT NULL,
+    suspicious_keyword_count INT NOT NULL,
+    url VARCHAR(2048) NOT NULL,
+    url_length INT NOT NULL,
+    url_shortener_used BIT NOT NULL,
+    PRIMARY KEY (id)
+) ENGINE=InnoDB;

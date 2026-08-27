@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Phishing URL Detector</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <span class="brand">
+                <span class="brand-mark">&gt;_</span>
+                <span class="brand-name">Phishing Detector</span>
+            </span>
+            <nav class="site-nav">
+                <a href="index.html">Scanner</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <section class="dashboard-intro">
+            <h1>Dashboard</h1>
+            <p class="panel-subtitle">Overview of scan activity and detection statistics.</p>
+        </section>
+
+        <section class="stats-panel">
+            <div id="stats-loading" class="loading-indicator">
+                <span class="spinner"></span>
+                <span>Loading statistics&hellip;</span>
+            </div>
+
+            <div id="stats-error" class="error-message" hidden></div>
+
+            <div id="stats-grid" class="stats-grid" hidden>
+                <div class="stat-card">
+                    <span class="stat-label">Total Scans</span>
+                    <span id="stat-total" class="stat-value">—</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Safe</span>
+                    <span id="stat-safe" class="stat-value safe">—</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Phishing</span>
+                    <span id="stat-phishing" class="stat-value phishing">—</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Phishing Rate</span>
+                    <span id="stat-percentage" class="stat-value">—</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Phishing URL Detector &mdash; AI/ML Cybersecurity Project</p>
+    </footer>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

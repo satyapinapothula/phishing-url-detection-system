@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing URL Detector</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <span class="brand">
+                <span class="brand-mark">&gt;_</span>
+                <span class="brand-name">Phishing Detector</span>
+            </span>
+            <nav class="site-nav">
+                <a href="dashboard.html">Dashboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <section class="scan-panel">
+            <h1>Analyze a URL</h1>
+            <p class="panel-subtitle">Submit a URL to check it against the trained phishing detection model.</p>
+
+            <form id="scan-form" class="scan-form">
+                <label for="url-input" class="visually-hidden">URL to analyze</label>
+                <input
+                    type="text"
+                    id="url-input"
+                    name="url"
+                    class="url-input"
+                    placeholder="https://example.com"
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit" id="analyze-button" class="analyze-button">
+                    Analyze URL
+                </button>
+            </form>
+
+            <div id="loading-indicator" class="loading-indicator" hidden>
+                <span class="spinner"></span>
+                <span>Analyzing…</span>
+            </div>
+
+            <div id="error-message" class="error-message" hidden></div>
+        </section>
+
+        <section id="result-panel" class="result-panel" hidden>
+            <div class="verdict-block">
+                <span class="verdict-label">Verdict</span>
+                <span id="verdict-value" class="verdict-value">—</span>
+            </div>
+
+            <div class="confidence-block">
+                <span class="confidence-label">Confidence</span>
+                <span id="confidence-value" class="confidence-value">—</span>
+            </div>
+
+            <div class="scanned-url-block">
+                <span class="scanned-url-label">Scanned URL</span>
+                <span id="scanned-url-value" class="scanned-url-value">—</span>
+            </div>
+
+            <div class="explanation-block">
+                <h2>Explanation</h2>
+                <ul id="explanation-list" class="explanation-list"></ul>
+            </div>
+
+            <div class="features-block">
+                <h2>Extracted Features</h2>
+                <div id="features-grid" class="features-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Phishing URL Detector &mdash; AI/ML Cybersecurity Project</p>
+    </footer>
+
+    <script src="js/scanner.js"></script>
+</body>
+</html>

@@ -1,0 +1,452 @@
+/* ==========================================================================
+   Design Tokens
+   ========================================================================== */
+:root {
+    --bg-primary: #0B121B;
+    --bg-panel: #121C29;
+    --bg-panel-raised: #17222F;
+    --border-subtle: #223047;
+    --text-primary: #E6EDF3;
+    --text-muted: #8CA0B3;
+    --accent-cyan: #34D8B8;
+    --accent-cyan-dim: #1F8C77;
+    --safe-green: #33D17A;
+    --phishing-red: #FF5C5C;
+
+    --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+
+    --radius: 6px;
+    --transition: 150ms ease;
+}
+
+/* ==========================================================================
+   Reset / Base
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+}
+
+/* Explicit override: our own display:flex rules on .loading-indicator and
+   .result-panel otherwise beat the browser's default [hidden] rule, since
+   author stylesheets always win over the user-agent stylesheet regardless
+   of specificity. This restores correct hide/show behavior. */
+[hidden] {
+    display: none !important;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2 {
+    margin: 0 0 0.5rem 0;
+    font-weight: 600;
+}
+
+p {
+    margin: 0 0 1rem 0;
+    color: var(--text-muted);
+}
+
+a {
+    color: var(--accent-cyan);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+.header-inner,
+.page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.page {
+    flex: 1;
+    width: 100%;
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* ==========================================================================
+   Header / Nav
+   ========================================================================== */
+.site-header {
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--bg-panel);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.brand-mark {
+    font-family: var(--font-mono);
+    color: var(--accent-cyan);
+}
+
+.site-nav a {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    transition: color var(--transition);
+}
+
+.site-nav a:hover {
+    color: var(--accent-cyan);
+}
+
+/* ==========================================================================
+   Panels (shared card style)
+   ========================================================================== */
+.scan-panel,
+.result-panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+}
+
+/* ==========================================================================
+   Form
+   ========================================================================== */
+.scan-form {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.url-input {
+    flex: 1 1 320px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    padding: 0.7rem 0.9rem;
+    transition: border-color var(--transition);
+}
+
+.url-input::placeholder {
+    color: var(--text-muted);
+}
+
+.url-input:focus {
+    outline: none;
+    border-color: var(--accent-cyan);
+}
+
+.analyze-button {
+    background: var(--accent-cyan);
+    color: #05201A;
+    border: none;
+    border-radius: var(--radius);
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.7rem 1.4rem;
+    cursor: pointer;
+    transition: background var(--transition);
+}
+
+.analyze-button:hover {
+    background: #4CE6C6;
+}
+
+.analyze-button:disabled {
+    background: var(--accent-cyan-dim);
+    cursor: not-allowed;
+}
+
+/* Visible focus outline for keyboard navigation (accessibility) */
+.analyze-button:focus-visible,
+.url-input:focus-visible,
+.site-nav a:focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Loading Indicator
+   ========================================================================== */
+.loading-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--border-subtle);
+    border-top-color: var(--accent-cyan);
+    border-radius: 50%;
+    animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   Error Message
+   ========================================================================== */
+.error-message {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 92, 92, 0.1);
+    border: 1px solid var(--phishing-red);
+    border-radius: var(--radius);
+    color: var(--phishing-red);
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   Result Panel
+   ========================================================================== */
+.result-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.verdict-block,
+.confidence-block,
+.scanned-url-block {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.verdict-label,
+.confidence-label,
+.scanned-url-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    min-width: 110px;
+}
+
+.verdict-value {
+    font-family: var(--font-mono);
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 0.15rem 0.75rem;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+}
+
+.verdict-value.safe {
+    color: var(--safe-green);
+    border-color: var(--safe-green);
+    background: rgba(51, 209, 122, 0.08);
+}
+
+.verdict-value.phishing {
+    color: var(--phishing-red);
+    border-color: var(--phishing-red);
+    background: rgba(255, 92, 92, 0.08);
+}
+
+.confidence-value {
+    font-family: var(--font-mono);
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.scanned-url-value {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    word-break: break-all;
+}
+
+/* ==========================================================================
+   Explanation
+   (Phase 13: simple client-side derived bullets, placeholder only.
+   Replaced by the real backend ExplanationService output in Phase 16.)
+   ========================================================================== */
+.explanation-block h2,
+.features-block h2 {
+    font-size: 1rem;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.explanation-list {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+/* ==========================================================================
+   Features Grid
+   ========================================================================== */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 0.75rem;
+}
+
+.feature-item {
+    background: var(--bg-panel-raised);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    padding: 0.6rem 0.75rem;
+}
+
+.feature-name {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.2rem;
+}
+
+.feature-value {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Dashboard Statistics (Phase 15)
+   ========================================================================== */
+.stats-panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+}
+
+.stat-card {
+    background: var(--bg-panel-raised);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.stat-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+.stat-value {
+    font-family: var(--font-mono);
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.stat-value.safe {
+    color: var(--safe-green);
+}
+
+.stat-value.phishing {
+    color: var(--phishing-red);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+    border-top: 1px solid var(--border-subtle);
+    padding: 1.25rem 0;
+}
+
+.site-footer p {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 560px) {
+    .scan-form {
+        flex-direction: column;
+    }
+
+    .analyze-button {
+        width: 100%;
+    }
+
+    .verdict-value {
+        font-size: 1.4rem;
+    }
+
+    .verdict-label,
+    .confidence-label,
+    .scanned-url-label {
+        min-width: unset;
+        width: 100%;
+    }
+} 
